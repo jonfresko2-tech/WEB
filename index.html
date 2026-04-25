@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LukaMarket — Гильдия SIM-карт</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #2E1E16;
+            background-image: linear-gradient(135deg, #3B2A1E 0%, #1F140E 100%);
+            font-family: "Andale Mono", monospace;
+            color: #E6D5B8;
+            padding-bottom: 40px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка — как крепостная стена */
+        .header {
+            background: linear-gradient(180deg, #4A3525 0%, #2E1E16 100%);
+            border-bottom: 4px double #C9A96E;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+            padding: 15px 0;
+            margin-bottom: 30px;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #C9A96E;
+            text-decoration: none;
+            text-shadow: 2px 2px 0 #2E1E16, 4px 4px 0 rgba(0,0,0,0.5);
+            letter-spacing: 3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo::before {
+            content: "⚔️";
+            font-size: 28px;
+        }
+
+        .search-form {
+            flex: 1;
+            min-width: 250px;
+            display: flex;
+            border: 3px solid #C9A96E;
+            border-radius: 6px;
+            overflow: hidden;
+            background: #2E1E16;
+            box-shadow: inset 0 0 8px rgba(0,0,0,0.5);
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            background: transparent;
+            color: #E6D5B8;
+            font-family: "Andale Mono", monospace;
+        }
+        .search-input::placeholder {
+            color: #8A7B6B;
+        }
+
+        .search-button {
+            background: #C9A96E;
+            color: #2E1E16;
+            border: none;
+            padding: 0 20px;
+            font-weight: bold;
+            font-family: "Andale Mono", monospace;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .search-button:hover {
+            background: #E0C28A;
+        }
+
+        .cart-link {
+            background: #C9A96E;
+            color: #2E1E16;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: bold;
+            white-space: nowrap;
+            display: inline-block;
+            border: 2px solid #A6854B;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+            font-family: "Andale Mono", monospace;
+        }
+        .cart-link:hover {
+            background: #E0C28A;
+            border-color: #C9A96E;
+        }
+
+        /* Меню категорий — как свиток */
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            margin-bottom: 25px;
+            padding: 10px 15px;
+            background: rgba(62, 47, 35, 0.7);
+            border: 2px solid #5C4033;
+            border-radius: 8px;
+            backdrop-filter: blur(2px);
+        }
+
+        .category-link {
+            color: #C9A96E;
+            text-decoration: none;
+            font-size: 15px;
+            padding: 6px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px dashed transparent;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        .category-link:hover {
+            color: #E6D5B8;
+            border-bottom-color: #C9A96E;
+        }
+        .category-link.active {
+            color: #E6D5B8;
+            font-weight: bold;
+            border-bottom: 2px solid #C9A96E;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            border-left: 6px solid #C9A96E;
+            padding-left: 20px;
+            color: #E6D5B8;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+        }
+
+        /* Сетка товаров — как каменные таблички */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: linear-gradient(145deg, #3E2F23, #2E1E16);
+            border: 3px solid #5C4033;
+            border-radius: 12px;
+            box-shadow: 6px 6px 0 rgba(0,0,0,0.5), inset 0 0 10px rgba(0,0,0,0.4);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .product-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 1px solid rgba(201, 169, 110, 0.3);
+            border-radius: 10px;
+            pointer-events: none;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 10px 10px 0 rgba(0,0,0,0.5), inset 0 0 20px rgba(0,0,0,0.6);
+            border-color: #C9A96E;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: #2E1E16;
+            border-bottom: 3px solid #5C4033;
+            filter: sepia(30%) contrast(1.1);
+        }
+
+        .product-info {
+            padding: 16px 14px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #C9A96E;
+            margin-bottom: 8px;
+            text-shadow: 1px 1px 0 #2E1E16;
+        }
+
+        .product-title {
+            font-size: 16px;
+            color: #E6D5B8;
+            margin-bottom: 8px;
+            line-height: 1.4;
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .product-meta {
+            font-size: 13px;
+            color: #9A8978;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .buy-button {
+            background: linear-gradient(180deg, #C9A96E 0%, #A6854B 100%);
+            color: #1F140E;
+            border: 2px solid #7A6239;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: "Andale Mono", monospace;
+            transition: all 0.2s;
+            margin-top: auto;
+            box-shadow: 0 4px 0 #5C4033;
+        }
+        .buy-button:hover {
+            background: linear-gradient(180deg, #E0C28A 0%, #C9A96E 100%);
+            border-color: #C9A96E;
+        }
+
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            color: #7A6B5A;
+            font-size: 14px;
+            border-top: 2px solid #5C4033;
+            padding-top: 25px;
+        }
+
+        /* Адаптив */
+        @media (max-width: 600px) {
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            .logo {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-content">
+        <a href="index.html" class="logo">LukaMarket</a>
+        <form class="search-form" onsubmit="return false;">
+            <input class="search-input" type="text" placeholder="Искать манускрипты SIM...">
+            <button class="search-button" type="submit">🔍 Искать</button>
+        </form>
+        <a href="cart.html" class="cart-link">🛡️ Сундук (<span id="cart-count">0</span>)</a>
+    </div>
+</header>
+
+<main class="container">
+    <!-- Категории -->
+    <div class="categories">
+        <a href="#" class="category-link active">Все свитки</a>
+        <a href="#" class="category-link">⚡ SMS-активации</a>
+        <a href="#" class="category-link">🌍 eSIM</a>
+        <a href="#" class="category-link">🏰 Туристические</a>
+        <a href="#" class="category-link">👑 Для лордов</a>
+    </div>
+
+    <h2 class="section-title">📜 Сокровища гильдии</h2>
+
+    <div class="product-grid" id="product-grid">
+        <!-- Товары динамически вставляются JS -->
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>© год 1423 от основания Гильдии LukaMarket</p>
+        <p style="margin-top: 10px;">Доставляем воронами или магической почтой</p>
+    </div>
+</footer>
+
+<script>
+    const products = [
+    {
+        id: 1,
+        title: "Свиток Luka SIM (Русь)",
+        price: 300,
+        image: "https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=400&auto=format",
+        description: "Безлимитные гонцы и 30 ГБ магической сети"
+    },
+    {
+        id: 2,
+        title: "Набор SMS-заклинаний (10 шт)",
+        price: 450,
+        image: "https://i.pinimg.com/1200x/3f/ba/57/3fba57261c7e4302cd8db10f96b0b4d6.jpg",
+        description: "Для регистрации в тавернах и турнирах"
+    },
+    {
+        id: 3,
+        title: "eSIM Luka Global (артефакт)",
+        price: 1200,
+        image: "https://i.pinimg.com/736x/37/f7/22/37f722e28036d309bf4a71a3becce03e.jpg",
+        description: "Работает в 50+ королевствах"
+    },
+    {
+        id: 4,
+        title: "Дорожная SIM «Luka Travel»",
+        price: 600,
+        image: "https://i.pinimg.com/736x/f8/cd/2e/f8cd2ea7dba1808b8ff554211a292d88.jpg",
+        description: "10 ГБ интернета в землях Европии"
+    },
+    {
+        id: 5,
+        title: "Виртуальный номер (Русь)",
+        price: 150,
+        image: "https://i.pinimg.com/736x/d9/1a/00/d91a0012261ffb7048484b2ef8a2033e.jpg",
+        description: "Для приёма вестников, аренда на луну"
+    },
+    {
+        id: 6,
+        title: "Лордский тариф Luka Business",
+        price: 2500,
+        image: "https://i.pinimg.com/1200x/02/9d/b6/029db6b7d9400a2ac2d173ab3be82464.jpg",
+        description: "До 100 номеров, единая казна"
+    }
+];
+    // Обновление счётчика корзины
+    function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        document.getElementById('cart-count').textContent = totalItems;
+    }
+
+    // Добавление в корзину
+    function addToCart(productId) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const existingItem = cart.find(item => item.id === productId);
+
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({
+                id: product.id,
+                title: product.title,
+                price: product.price,
+                image: product.image,
+                quantity: 1
+            });
+        }
+
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateCartCount();
+        alert(`✅ "${product.title}" добавлен в сундук!`);
+    }
+
+    // Отрисовка карточек
+    function renderProducts() {
+        const grid = document.getElementById('product-grid');
+        grid.innerHTML = products.map(product => `
+            <div class="product-card">
+                <img class="product-image" src="${product.image}" alt="${product.title}">
+                <div class="product-info">
+                    <div class="product-price">${product.price} 🪙</div>
+                    <div class="product-title">${product.title}</div>
+                    <div class="product-meta">${product.description}</div>
+                    <button class="buy-button" data-id="${product.id}">⚔️ В сундук</button>
+                </div>
+            </div>
+        `).join('');
+
+        document.querySelectorAll('.buy-button').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const id = parseInt(e.target.dataset.id);
+                addToCart(id);
+            });
+        });
+    }
+
+    renderProducts();
+    updateCartCount();
+</script>
+</body>
+</html>

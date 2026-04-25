@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформление грамоты — LukaMarket</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #2E1E16;
+            background-image: linear-gradient(135deg, #3B2A1E 0%, #1F140E 100%);
+            font-family: "Andale Mono", monospace;
+            color: #E6D5B8;
+            padding-bottom: 40px;
+            min-height: 100vh;
+        }
+        .container { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+
+        .header {
+            background: linear-gradient(180deg, #4A3525 0%, #2E1E16 100%);
+            border-bottom: 4px double #C9A96E;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+            padding: 15px 0; margin-bottom: 30px;
+        }
+        .header-content {
+            display: flex; align-items: center; gap: 20px; justify-content: space-between;
+        }
+        .logo {
+            font-size: 28px; font-weight: bold; color: #C9A96E; text-decoration: none;
+            text-shadow: 2px 2px 0 #2E1E16; letter-spacing: 3px;
+        }
+        .nav-link { color: #C9A96E; text-decoration: none; font-weight: bold; }
+
+        h2 {
+            font-size: 30px; margin-bottom: 25px; text-transform: uppercase;
+            letter-spacing: 3px; border-left: 6px solid #C9A96E; padding-left: 20px;
+            color: #E6D5B8;
+        }
+
+        .checkout-form {
+            background: linear-gradient(145deg, #3E2F23, #2E1E16);
+            border: 3px solid #5C4033; border-radius: 12px; padding: 30px;
+            box-shadow: 6px 6px 0 rgba(0,0,0,0.5);
+        }
+
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #C9A96E; text-transform: uppercase; }
+        input, textarea {
+            width: 100%; padding: 12px 16px; border: 2px solid #5C4033;
+            border-radius: 6px; font-size: 16px; background: #2E1E16; color: #E6D5B8;
+            font-family: "Andale Mono", monospace;
+        }
+        input:focus, textarea:focus { border-color: #C9A96E; outline: none; }
+
+        .order-summary {
+            margin: 30px 0; padding: 20px; background: #2E1E16;
+            border: 2px solid #5C4033; border-radius: 8px;
+        }
+        .summary-item {
+            display: flex; justify-content: space-between; margin-bottom: 10px; color: #E6D5B8;
+        }
+        .total {
+            font-size: 24px; font-weight: bold; margin-top: 15px;
+            padding-top: 15px; border-top: 2px solid #5C4033; color: #C9A96E;
+        }
+
+        .submit-btn {
+            background: linear-gradient(180deg, #C9A96E 0%, #A6854B 100%);
+            color: #1F140E; border: 2px solid #7A6239; padding: 16px 30px;
+            border-radius: 6px; font-weight: bold; font-size: 20px; text-transform: uppercase;
+            letter-spacing: 2px; font-family: "Andale Mono", monospace;
+            width: 100%; cursor: pointer; transition: all 0.2s;
+            box-shadow: 0 4px 0 #5C4033;
+        }
+        .submit-btn:hover { background: linear-gradient(180deg, #E0C28A 0%, #C9A96E 100%); }
+
+        .success-message {
+            background: #2E4A2E; color: #D4EDDA; padding: 20px; border-radius: 8px;
+            text-align: center; margin-top: 20px; display: none; border: 1px solid #3A6B50;
+        }
+
+        .footer {
+            margin-top: 50px; text-align: center; color: #7A6B5A; font-size: 14px;
+            border-top: 2px solid #5C4033; padding-top: 25px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-content">
+        <a href="index.html" class="logo">⚔️ LukaMarket</a>
+        <a href="cart.html" class="nav-link">← К сундуку</a>
+    </div>
+</header>
+
+<main class="container">
+    <h2>📜 Грамота заказа</h2>
+
+    <div class="checkout-form">
+        <form id="order-form">
+            <div class="form-group">
+                <label>Полное имя лорда/леди *</label>
+                <input type="text" id="name" required placeholder="Ваше благородие">
+            </div>
+            <div class="form-group">
+                <label>Вороний адрес (Email) *</label>
+                <input type="email" id="email" required placeholder="example@kingdom.com">
+            </div>
+            <div class="form-group">
+                <label>Магический телефон *</label>
+                <input type="tel" id="phone" required placeholder="+7 (999) 123-45-67">
+            </div>
+            <div class="form-group">
+                <label>Земли доставки *</label>
+                <textarea id="address" rows="3" required placeholder="Королевство, город, крепость, башня"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Послание ворону (комментарий)</label>
+                <textarea id="comment" rows="2" placeholder="Необязательно"></textarea>
+            </div>
+
+            <div class="order-summary" id="order-summary"></div>
+
+            <button type="submit" class="submit-btn">⚜️ Отправить гонца</button>
+        </form>
+        <div id="success-message" class="success-message"></div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>© год 1423 от основания Гильдии LukaMarket</p>
+    </div>
+</footer>
+
+<script>
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    function renderOrderSummary() {
+        const summaryDiv = document.getElementById('order-summary');
+        if (cart.length === 0) {
+            summaryDiv.innerHTML = '<p>Сундук пуст. <a href="index.html">Вернитесь на рынок</a>.</p>';
+            document.querySelector('.submit-btn').disabled = true;
+            return;
+        }
+
+        let itemsHtml = '';
+        let total = 0;
+        cart.forEach(item => {
+            const itemTotal = item.price * item.quantity;
+            total += itemTotal;
+            itemsHtml += `
+                <div class="summary-item">
+                    <span>${item.title} × ${item.quantity}</span>
+                    <span>${itemTotal} 🪙</span>
+                </div>
+            `;
+        });
+
+        summaryDiv.innerHTML = `
+            ${itemsHtml}
+            <div class="summary-item total">
+                <span>Дань к уплате:</span>
+                <span>${total} 🪙</span>
+            </div>
+        `;
+    }
+
+    renderOrderSummary();
+
+    document.getElementById('order-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        if (cart.length === 0) {
+            alert('Сундук пуст!');
+            return;
+        }
+
+        const formData = {
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            phone: document.getElementById('phone').value,
+            address: document.getElementById('address').value,
+            comment: document.getElementById('comment').value,
+            order: cart,
+            total: cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
+        };
+
+        console.log('Грамота отправлена:', formData);
+
+        localStorage.removeItem('cart');
+
+        const successDiv = document.getElementById('success-message');
+        successDiv.style.display = 'block';
+        successDiv.innerHTML = `
+            <h3>🏆 Грамота принята!</h3>
+            <p>Номер вашего свитка: <strong>LUKA-${Date.now().toString().slice(-6)}</strong></p>
+            <p>Ворон уже вылетел. Ожидайте подтверждения.</p>
+            <p><a href="index.html">Вернуться на рынок</a></p>
+        `;
+
+        document.getElementById('order-form').style.display = 'none';
+        document.querySelector('.order-summary').style.display = 'none';
+    });
+</script>
+</body>
+</html>
