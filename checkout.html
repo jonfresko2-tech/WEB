@@ -1,208 +1,308 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Оформление грамоты — LukaMarket</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            background-color: #2E1E16;
-            background-image: linear-gradient(135deg, #3B2A1E 0%, #1F140E 100%);
-            font-family: "Andale Mono", monospace;
-            color: #E6D5B8;
-            padding-bottom: 40px;
-            min-height: 100vh;
-        }
-        .container { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Запись на поток — AI‑интенсив</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        .header {
-            background: linear-gradient(180deg, #4A3525 0%, #2E1E16 100%);
-            border-bottom: 4px double #C9A96E;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.6);
-            padding: 15px 0; margin-bottom: 30px;
-        }
-        .header-content {
-            display: flex; align-items: center; gap: 20px; justify-content: space-between;
-        }
-        .logo {
-            font-size: 28px; font-weight: bold; color: #C9A96E; text-decoration: none;
-            text-shadow: 2px 2px 0 #2E1E16; letter-spacing: 3px;
-        }
-        .nav-link { color: #C9A96E; text-decoration: none; font-weight: bold; }
-
-        h2 {
-            font-size: 30px; margin-bottom: 25px; text-transform: uppercase;
-            letter-spacing: 3px; border-left: 6px solid #C9A96E; padding-left: 20px;
-            color: #E6D5B8;
-        }
-
-        .checkout-form {
-            background: linear-gradient(145deg, #3E2F23, #2E1E16);
-            border: 3px solid #5C4033; border-radius: 12px; padding: 30px;
-            box-shadow: 6px 6px 0 rgba(0,0,0,0.5);
-        }
-
-        .form-group { margin-bottom: 20px; }
-        label { display: block; margin-bottom: 8px; font-weight: bold; color: #C9A96E; text-transform: uppercase; }
-        input, textarea {
-            width: 100%; padding: 12px 16px; border: 2px solid #5C4033;
-            border-radius: 6px; font-size: 16px; background: #2E1E16; color: #E6D5B8;
-            font-family: "Andale Mono", monospace;
-        }
-        input:focus, textarea:focus { border-color: #C9A96E; outline: none; }
-
-        .order-summary {
-            margin: 30px 0; padding: 20px; background: #2E1E16;
-            border: 2px solid #5C4033; border-radius: 8px;
-        }
-        .summary-item {
-            display: flex; justify-content: space-between; margin-bottom: 10px; color: #E6D5B8;
-        }
-        .total {
-            font-size: 24px; font-weight: bold; margin-top: 15px;
-            padding-top: 15px; border-top: 2px solid #5C4033; color: #C9A96E;
-        }
-
-        .submit-btn {
-            background: linear-gradient(180deg, #C9A96E 0%, #A6854B 100%);
-            color: #1F140E; border: 2px solid #7A6239; padding: 16px 30px;
-            border-radius: 6px; font-weight: bold; font-size: 20px; text-transform: uppercase;
-            letter-spacing: 2px; font-family: "Andale Mono", monospace;
-            width: 100%; cursor: pointer; transition: all 0.2s;
-            box-shadow: 0 4px 0 #5C4033;
-        }
-        .submit-btn:hover { background: linear-gradient(180deg, #E0C28A 0%, #C9A96E 100%); }
-
-        .success-message {
-            background: #2E4A2E; color: #D4EDDA; padding: 20px; border-radius: 8px;
-            text-align: center; margin-top: 20px; display: none; border: 1px solid #3A6B50;
-        }
-
-        .footer {
-            margin-top: 50px; text-align: center; color: #7A6B5A; font-size: 14px;
-            border-top: 2px solid #5C4033; padding-top: 25px;
-        }
-    </style>
-</head>
-<body>
-
-<header class="header">
-    <div class="container header-content">
-        <a href="index.html" class="logo">⚔️ LukaMarket</a>
-        <a href="cart.html" class="nav-link">← К сундуку</a>
-    </div>
-</header>
-
-<main class="container">
-    <h2>📜 Грамота заказа</h2>
-
-    <div class="checkout-form">
-        <form id="order-form">
-            <div class="form-group">
-                <label>Полное имя лорда/леди *</label>
-                <input type="text" id="name" required placeholder="Ваше благородие">
-            </div>
-            <div class="form-group">
-                <label>Вороний адрес (Email) *</label>
-                <input type="email" id="email" required placeholder="example@kingdom.com">
-            </div>
-            <div class="form-group">
-                <label>Магический телефон *</label>
-                <input type="tel" id="phone" required placeholder="+7 (999) 123-45-67">
-            </div>
-            <div class="form-group">
-                <label>Земли доставки *</label>
-                <textarea id="address" rows="3" required placeholder="Королевство, город, крепость, башня"></textarea>
-            </div>
-            <div class="form-group">
-                <label>Послание ворону (комментарий)</label>
-                <textarea id="comment" rows="2" placeholder="Необязательно"></textarea>
-            </div>
-
-            <div class="order-summary" id="order-summary"></div>
-
-            <button type="submit" class="submit-btn">⚜️ Отправить гонца</button>
-        </form>
-        <div id="success-message" class="success-message"></div>
-    </div>
-</main>
-
-<footer class="footer">
-    <div class="container">
-        <p>© год 1423 от основания Гильдии LukaMarket</p>
-    </div>
-</footer>
-
-<script>
-    const cart = JSON.parse(localStorage.getItem('cart')) || [];
-
-    function renderOrderSummary() {
-        const summaryDiv = document.getElementById('order-summary');
-        if (cart.length === 0) {
-            summaryDiv.innerHTML = '<p>Сундук пуст. <a href="index.html">Вернитесь на рынок</a>.</p>';
-            document.querySelector('.submit-btn').disabled = true;
-            return;
-        }
-
-        let itemsHtml = '';
-        let total = 0;
-        cart.forEach(item => {
-            const itemTotal = item.price * item.quantity;
-            total += itemTotal;
-            itemsHtml += `
-                <div class="summary-item">
-                    <span>${item.title} × ${item.quantity}</span>
-                    <span>${itemTotal} 🪙</span>
-                </div>
-            `;
-        });
-
-        summaryDiv.innerHTML = `
-            ${itemsHtml}
-            <div class="summary-item total">
-                <span>Дань к уплате:</span>
-                <span>${total} 🪙</span>
-            </div>
-        `;
+    /* Default: LIGHT (black text) */
+    body {
+      background-color: #F5F5F5;
+      background-image:
+        radial-gradient(900px 520px at 50% -160px, rgba(124, 92, 252, 0.22), transparent 60%),
+        radial-gradient(700px 420px at 10% 10%, rgba(59, 130, 246, 0.14), transparent 55%),
+        radial-gradient(700px 420px at 90% 25%, rgba(236, 72, 153, 0.10), transparent 55%);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      color: #111827;
+      padding-bottom: 40px;
+      min-height: 100vh;
     }
 
-    renderOrderSummary();
+    .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
 
-    document.getElementById('order-form').addEventListener('submit', (e) => {
-        e.preventDefault();
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.75);
+      border-bottom: 1px solid rgba(17,24,39,0.08);
+      backdrop-filter: blur(10px);
+      padding: 12px 0;
+      margin-bottom: 26px;
+    }
+    .header-content { display: flex; align-items: center; gap: 14px; }
+    .logo {
+      font-size: 16px; font-weight: 900; color: #111827; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+    }
+    .logo::before {
+      content: "AI";
+      font-size: 12px; font-weight: 900; letter-spacing: 1px;
+      color: #7C5CFC; background: rgba(124,92,252,0.12);
+      border: 1px solid rgba(124,92,252,0.25);
+      padding: 4px 8px; border-radius: 999px;
+    }
+    .spacer { flex: 1; }
 
-        if (cart.length === 0) {
-            alert('Сундук пуст!');
-            return;
-        }
+    .theme-toggle {
+      border: 1px solid rgba(17,24,39,0.10);
+      background: rgba(255,255,255,0.85);
+      color: #111827;
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 14px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .theme-toggle:hover { background: rgba(255,255,255,0.92); transform: translateY(-1px); }
 
-        const formData = {
-            name: document.getElementById('name').value,
-            email: document.getElementById('email').value,
-            phone: document.getElementById('phone').value,
-            address: document.getElementById('address').value,
-            comment: document.getElementById('comment').value,
-            order: cart,
-            total: cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
-        };
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 14px;
+      white-space: nowrap;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s;
+      border: 1px solid rgba(17,24,39,0.10);
+      background: rgba(255,255,255,0.85);
+      color: #111827;
+    }
+    .btn:hover { background: rgba(255,255,255,0.92); transform: translateY(-1px); }
+    .btn-primary { background: #7C5CFC; color: #FFFFFF; border-color: rgba(124,92,252,0.35); }
+    .btn-primary:hover { background: rgba(124,92,252,0.92); }
 
-        console.log('Грамота отправлена:', formData);
+    h1 { font-size: 34px; letter-spacing: -0.4px; color: #111827; }
+    .lead { margin-top: 10px; color: rgba(17,24,39,0.75); line-height: 1.6; }
 
-        localStorage.removeItem('cart');
+    .layout { margin-top: 18px; display: grid; grid-template-columns: 1fr 0.85fr; gap: 14px; align-items: start; }
 
-        const successDiv = document.getElementById('success-message');
-        successDiv.style.display = 'block';
-        successDiv.innerHTML = `
-            <h3>🏆 Грамота принята!</h3>
-            <p>Номер вашего свитка: <strong>LUKA-${Date.now().toString().slice(-6)}</strong></p>
-            <p>Ворон уже вылетел. Ожидайте подтверждения.</p>
-            <p><a href="index.html">Вернуться на рынок</a></p>
-        `;
+    .card {
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(17,24,39,0.10);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(17,24,39,0.08);
+    }
 
-        document.getElementById('order-form').style.display = 'none';
-        document.querySelector('.order-summary').style.display = 'none';
+    label { display: block; margin-bottom: 8px; font-weight: 900; color: rgba(17,24,39,0.85); font-size: 13px; }
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(17,24,39,0.10);
+      background: rgba(255,255,255,0.90);
+      color: #111827;
+      outline: none;
+      font-size: 14px;
+    }
+    input:focus, textarea:focus { border-color: rgba(124,92,252,0.55); box-shadow: 0 0 0 4px rgba(124,92,252,0.20); }
+    textarea { resize: none; }
+    .field { margin-bottom: 12px; }
+
+    .summary {
+      border-radius: 18px;
+      border: 1px solid rgba(17,24,39,0.10);
+      background: rgba(255,255,255,0.80);
+      padding: 14px;
+      margin-top: 14px;
+    }
+    .summary h2 { font-size: 16px; font-weight: 900; color: #111827; margin-bottom: 10px; }
+    .summary ul { list-style: none; display: grid; gap: 10px; }
+    .summary li { color: rgba(17,24,39,0.75); line-height: 1.45; display:flex; gap:10px; }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: #7C5CFC; margin-top: 7px; flex: 0 0 auto; }
+
+    .success {
+      display: none;
+      margin-top: 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(34,197,94,0.25);
+      background: rgba(34,197,94,0.12);
+      padding: 14px;
+      color: rgba(17,24,39,0.90);
+    }
+
+    .footer {
+      margin-top: 46px;
+      text-align: center;
+      color: rgba(17,24,39,0.55);
+      font-size: 14px;
+      border-top: 1px solid rgba(17,24,39,0.10);
+      padding-top: 25px;
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    /* Dark theme */
+    html.dark body {
+      background-color: #0B0B10;
+      background-image: radial-gradient(900px 520px at 50% -160px, rgba(124, 92, 252, 0.35), transparent 60%);
+      color: #EDEDF2;
+    }
+    html.dark .header { background: rgba(15, 15, 20, 0.7); border-bottom-color: rgba(255,255,255,0.08); }
+    html.dark .logo, html.dark h1 { color: #FFFFFF; }
+    html.dark .btn, html.dark .theme-toggle {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.10);
+      color: #EDEDF2;
+    }
+    html.dark .btn:hover, html.dark .theme-toggle:hover { background: rgba(255,255,255,0.09); }
+    html.dark .btn-primary { background: #7C5CFC; color: #FFFFFF; border-color: rgba(124,92,252,0.35); }
+    html.dark .lead, html.dark .summary li { color: rgba(237,237,242,0.78); }
+    html.dark .card {
+      background: rgba(15, 15, 20, 0.55);
+      border-color: rgba(255,255,255,0.10);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    html.dark label { color: rgba(237,237,242,0.90); }
+    html.dark input, html.dark textarea {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.10);
+      color: #EDEDF2;
+    }
+    html.dark .summary {
+      background: rgba(255,255,255,0.04);
+      border-color: rgba(255,255,255,0.10);
+    }
+    html.dark .summary h2 { color: #FFFFFF; }
+    html.dark .footer { color: rgba(237,237,242,0.55); border-top-color: rgba(255,255,255,0.08); }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-content">
+      <a href="index.html" class="logo">AI‑интенсив</a>
+      <a href="cart.html" class="btn">← Программа</a>
+      <div class="spacer"></div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">☀️</button>
+      <a href="index.html" class="btn">На лендинг</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Запись на поток</h1>
+    <p class="lead">
+      Оставьте заявку — пришлём детали потока и способы оплаты. Это демо‑страница: оплату (Stripe/ЮKassa) подключим позже.
+    </p>
+
+    <div class="layout">
+      <section class="card">
+        <form id="lead-form">
+          <div class="field">
+            <label for="fullName">Имя и фамилия *</label>
+            <input id="fullName" name="fullName" required placeholder="Иван Иванов" />
+          </div>
+          <div class="field">
+            <label for="email">Email *</label>
+            <input id="email" name="email" type="email" required placeholder="example@domain.ru" />
+          </div>
+          <div class="field">
+            <label for="phone">Телефон</label>
+            <input id="phone" name="phone" placeholder="+7 (999) 123‑45‑67" />
+          </div>
+          <div class="field">
+            <label for="goal">Зачем вам ИИ? (1–2 предложения)</label>
+            <textarea id="goal" name="goal" rows="4" placeholder="Хочу автоматизировать поддержку и сократить время ответа..."></textarea>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top: 10px;">
+            <button class="btn btn-primary" type="submit">Отправить заявку</button>
+            <a class="btn" href="index.html">Вернуться</a>
+          </div>
+        </form>
+
+        <div class="success" id="success">
+          <div style="font-weight: 900; font-size: 16px;">Заявка принята</div>
+          <div style="margin-top: 6px; opacity: 0.9;">Номер заявки: <span id="ticket" style="font-weight:900;"></span></div>
+          <div style="margin-top: 6px; opacity: 0.9;">Мы отправим письмо с деталями и ссылкой на оплату.</div>
+          <div style="margin-top: 12px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn" type="button" id="send-again">Отправить ещё раз</button>
+            <a class="btn" href="index.html">На главную</a>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div style="font-size: 16px; font-weight: 900;">Что входит</div>
+        <div class="summary">
+          <h2>Содержание</h2>
+          <ul>
+            <li><span class="dot"></span><span>12 уроков и практика</span></li>
+            <li><span class="dot"></span><span>Шаблоны промптов и чек‑листы</span></li>
+            <li><span class="dot"></span><span>Итоговый MVP‑проект</span></li>
+            <li><span class="dot"></span><span>Доступ к материалам 6 месяцев</span></li>
+          </ul>
+        </div>
+        <div class="summary">
+          <h2>Цена</h2>
+          <div style="color: rgba(17,24,39,0.75); line-height:1.45;">
+            Укажем после подтверждения набора (демо).
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> AI‑интенсив</p>
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem("theme");
+    if (saved === "dark") root.classList.add("dark"); // default is light
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function updateToggle() {
+      const isDark = root.classList.contains("dark");
+      document.getElementById("theme-toggle").textContent = isDark ? "🌙" : "☀️";
+    }
+    updateToggle();
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      root.classList.toggle("dark");
+      localStorage.setItem("theme", root.classList.contains("dark") ? "dark" : "light");
+      updateToggle();
     });
-</script>
+
+    const form = document.getElementById("lead-form");
+    const success = document.getElementById("success");
+    const ticket = document.getElementById("ticket");
+    const sendAgain = document.getElementById("send-again");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = `AI-${Date.now().toString().slice(-6)}`;
+      ticket.textContent = id;
+
+      const data = {
+        fullName: document.getElementById("fullName").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        goal: document.getElementById("goal").value,
+        ticket: id
+      };
+      console.log("Lead submitted:", data);
+
+      form.style.display = "none";
+      success.style.display = "block";
+    });
+
+    sendAgain.addEventListener("click", () => {
+      form.reset();
+      form.style.display = "block";
+      success.style.display = "none";
+    });
+  </script>
 </body>
 </html>
+

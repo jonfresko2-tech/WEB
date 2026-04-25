@@ -1,430 +1,373 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LukaMarket — Гильдия SIM-карт</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Курс по ИИ — практический интенсив</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
-        body {
-            background-color: #2E1E16;
-            background-image: linear-gradient(135deg, #3B2A1E 0%, #1F140E 100%);
-            font-family: "Andale Mono", monospace;
-            color: #E6D5B8;
-            padding-bottom: 40px;
-            min-height: 100vh;
-        }
+    body {
+      background-color: #FFFFFF;
+      background-image:
+        radial-gradient(900px 520px at 50% -160px, rgba(124, 92, 252, 0.22), transparent 60%),
+        radial-gradient(700px 420px at 10% 10%, rgba(59, 130, 246, 0.14), transparent 55%),
+        radial-gradient(700px 420px at 90% 25%, rgba(236, 72, 153, 0.10), transparent 55%);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      color: #111827;
+      padding-bottom: 40px;
+      min-height: 100vh;
+    }
 
-        .container {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-        /* Шапка — как крепостная стена */
-        .header {
-            background: linear-gradient(180deg, #4A3525 0%, #2E1E16 100%);
-            border-bottom: 4px double #C9A96E;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.6);
-            padding: 15px 0;
-            margin-bottom: 30px;
-        }
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.80);
+      border-bottom: 1px solid rgba(17,24,39,0.08);
+      backdrop-filter: blur(10px);
+      padding: 12px 0;
+      margin-bottom: 26px;
+    }
 
-        .header-content {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
+    .header-content { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 
-        .logo {
-            font-size: 32px;
-            font-weight: bold;
-            color: #C9A96E;
-            text-decoration: none;
-            text-shadow: 2px 2px 0 #2E1E16, 4px 4px 0 rgba(0,0,0,0.5);
-            letter-spacing: 3px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .logo::before {
-            content: "⚔️";
-            font-size: 28px;
-        }
+    .logo {
+      font-size: 16px;
+      font-weight: 900;
+      color: #111827;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
 
-        .search-form {
-            flex: 1;
-            min-width: 250px;
-            display: flex;
-            border: 3px solid #C9A96E;
-            border-radius: 6px;
-            overflow: hidden;
-            background: #2E1E16;
-            box-shadow: inset 0 0 8px rgba(0,0,0,0.5);
-        }
+    .logo::before {
+      content: "AI";
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #7C5CFC;
+      background: rgba(124,92,252,0.12);
+      border: 1px solid rgba(124,92,252,0.25);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
 
-        .search-input {
-            flex: 1;
-            padding: 12px 16px;
-            border: none;
-            outline: none;
-            font-size: 16px;
-            background: transparent;
-            color: #E6D5B8;
-            font-family: "Andale Mono", monospace;
-        }
-        .search-input::placeholder {
-            color: #8A7B6B;
-        }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex: 1;
+      min-width: 240px;
+    }
+    .nav a {
+      color: rgba(17,24,39,0.70);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .nav a:hover { color: #111827; }
 
-        .search-button {
-            background: #C9A96E;
-            color: #2E1E16;
-            border: none;
-            padding: 0 20px;
-            font-weight: bold;
-            font-family: "Andale Mono", monospace;
-            cursor: pointer;
-            transition: background 0.2s;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        .search-button:hover {
-            background: #E0C28A;
-        }
+    .actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
 
-        .cart-link {
-            background: #C9A96E;
-            color: #2E1E16;
-            text-decoration: none;
-            padding: 12px 24px;
-            border-radius: 6px;
-            font-weight: bold;
-            white-space: nowrap;
-            display: inline-block;
-            border: 2px solid #A6854B;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: all 0.2s;
-            font-family: "Andale Mono", monospace;
-        }
-        .cart-link:hover {
-            background: #E0C28A;
-            border-color: #C9A96E;
-        }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 14px;
+      white-space: nowrap;
+      border: 1px solid rgba(17,24,39,0.10);
+      background: rgba(255,255,255,0.92);
+      color: #111827;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .btn:hover { background: #FFFFFF; transform: translateY(-1px); }
+    .btn-primary {
+      background: #7C5CFC;
+      color: #FFFFFF;
+      border-color: rgba(124,92,252,0.35);
+    }
+    .btn-primary:hover { background: rgba(124,92,252,0.92); }
 
-        /* Меню категорий — как свиток */
-        .categories {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px 20px;
-            margin-bottom: 25px;
-            padding: 10px 15px;
-            background: rgba(62, 47, 35, 0.7);
-            border: 2px solid #5C4033;
-            border-radius: 8px;
-            backdrop-filter: blur(2px);
-        }
+    .theme-toggle {
+      border: 1px solid rgba(17,24,39,0.10);
+      background: rgba(255,255,255,0.92);
+      color: #111827;
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 14px;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .theme-toggle:hover { background: #FFFFFF; transform: translateY(-1px); }
 
-        .category-link {
-            color: #C9A96E;
-            text-decoration: none;
-            font-size: 15px;
-            padding: 6px 0;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border-bottom: 1px dashed transparent;
-            transition: all 0.2s;
-            font-weight: 500;
-        }
-        .category-link:hover {
-            color: #E6D5B8;
-            border-bottom-color: #C9A96E;
-        }
-        .category-link.active {
-            color: #E6D5B8;
-            font-weight: bold;
-            border-bottom: 2px solid #C9A96E;
-        }
+    .hero { padding: 10px 0 10px; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 26px; align-items: start; }
 
-        .section-title {
-            font-size: 28px;
-            font-weight: bold;
-            margin-bottom: 25px;
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            border-left: 6px solid #C9A96E;
-            padding-left: 20px;
-            color: #E6D5B8;
-            text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
-        }
+    .badge { font-weight: 900; font-size: 12px; letter-spacing: 0.6px; text-transform: uppercase; color: #7C5CFC; }
 
-        /* Сетка товаров — как каменные таблички */
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-            gap: 25px;
-        }
+    h1 { margin-top: 10px; font-size: 46px; line-height: 1.08; letter-spacing: -0.6px; }
 
-        .product-card {
-            background: linear-gradient(145deg, #3E2F23, #2E1E16);
-            border: 3px solid #5C4033;
-            border-radius: 12px;
-            box-shadow: 6px 6px 0 rgba(0,0,0,0.5), inset 0 0 10px rgba(0,0,0,0.4);
-            overflow: hidden;
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-        }
-        .product-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: 1px solid rgba(201, 169, 110, 0.3);
-            border-radius: 10px;
-            pointer-events: none;
-        }
-        .product-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 10px 10px 0 rgba(0,0,0,0.5), inset 0 0 20px rgba(0,0,0,0.6);
-            border-color: #C9A96E;
-        }
+    .subtitle { margin-top: 14px; font-size: 18px; line-height: 1.6; color: rgba(17,24,39,0.72); }
 
-        .product-image {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            background: #2E1E16;
-            border-bottom: 3px solid #5C4033;
-            filter: sepia(30%) contrast(1.1);
-        }
+    .chips { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip {
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(17,24,39,0.10);
+      background: rgba(255,255,255,0.92);
+      color: rgba(17,24,39,0.72);
+      font-size: 12px;
+      font-weight: 900;
+    }
 
-        .product-info {
-            padding: 16px 14px 20px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            background: rgba(0,0,0,0.2);
-        }
+    .card {
+      background: rgba(255,255,255,0.86);
+      border: 1px solid rgba(17,24,39,0.10);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(17,24,39,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      right: -120px;
+      top: -140px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: rgba(124,92,252,0.16);
+      filter: blur(40px);
+    }
+    .card h2 { position: relative; font-size: 18px; margin-bottom: 8px; }
+    .card p { position: relative; font-size: 14px; line-height: 1.55; color: rgba(17,24,39,0.72); }
 
-        .product-price {
-            font-size: 24px;
-            font-weight: bold;
-            color: #C9A96E;
-            margin-bottom: 8px;
-            text-shadow: 1px 1px 0 #2E1E16;
-        }
+    .list { position: relative; margin-top: 14px; display: grid; gap: 10px; }
+    .list-item { display: flex; gap: 10px; font-size: 14px; line-height: 1.45; color: rgba(17,24,39,0.80); }
+    .check {
+      width: 18px; height: 18px; border-radius: 999px;
+      background: rgba(124,92,252,0.16);
+      color: #7C5CFC;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 900; flex: 0 0 auto; margin-top: 2px;
+    }
 
-        .product-title {
-            font-size: 16px;
-            color: #E6D5B8;
-            margin-bottom: 8px;
-            line-height: 1.4;
-            flex: 1;
-            font-weight: 500;
-        }
+    .grid-3 { position: relative; margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .mini {
+      border-radius: 14px;
+      border: 1px solid rgba(17,24,39,0.10);
+      background: rgba(255,255,255,0.86);
+      padding: 12px;
+      text-align: center;
+    }
+    .mini .num { font-size: 22px; font-weight: 900; }
+    .mini .cap { font-size: 12px; margin-top: 4px; color: rgba(17,24,39,0.62); font-weight: 900; }
 
-        .product-meta {
-            font-size: 13px;
-            color: #9A8978;
-            margin-bottom: 15px;
-            font-style: italic;
-        }
+    .section { margin-top: 44px; }
+    .section-title { font-size: 28px; font-weight: 900; letter-spacing: -0.2px; }
+    .section-desc { margin-top: 10px; color: rgba(17,24,39,0.72); max-width: 760px; line-height: 1.55; }
 
-        .buy-button {
-            background: linear-gradient(180deg, #C9A96E 0%, #A6854B 100%);
-            color: #1F140E;
-            border: 2px solid #7A6239;
-            padding: 12px;
-            border-radius: 6px;
-            font-weight: bold;
-            cursor: pointer;
-            width: 100%;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-family: "Andale Mono", monospace;
-            transition: all 0.2s;
-            margin-top: auto;
-            box-shadow: 0 4px 0 #5C4033;
-        }
-        .buy-button:hover {
-            background: linear-gradient(180deg, #E0C28A 0%, #C9A96E 100%);
-            border-color: #C9A96E;
-        }
+    .feature-grid { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .feature {
+      background: rgba(255,255,255,0.86);
+      border: 1px solid rgba(17,24,39,0.10);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(17,24,39,0.06);
+    }
+    .feature h3 { font-size: 16px; margin-bottom: 8px; }
+    .feature p { color: rgba(17,24,39,0.72); font-size: 14px; line-height: 1.55; }
 
-        .footer {
-            margin-top: 50px;
-            text-align: center;
-            color: #7A6B5A;
-            font-size: 14px;
-            border-top: 2px solid #5C4033;
-            padding-top: 25px;
-        }
+    .footer {
+      margin-top: 50px;
+      text-align: center;
+      color: rgba(17,24,39,0.55);
+      font-size: 14px;
+      border-top: 1px solid rgba(17,24,39,0.10);
+      padding-top: 25px;
+    }
 
-        /* Адаптив */
-        @media (max-width: 600px) {
-            .header-content {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .product-grid {
-                grid-template-columns: 1fr;
-            }
-            .logo {
-                font-size: 24px;
-            }
-        }
-    </style>
+    @media (max-width: 900px) {
+      h1 { font-size: 40px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .nav { justify-content: flex-start; }
+    }
+
+    /* DARK theme */
+    html.dark body {
+      background-color: #0B0B10;
+      background-image: radial-gradient(900px 520px at 50% -160px, rgba(124, 92, 252, 0.35), transparent 60%);
+      color: #EDEDF2;
+    }
+    html.dark .header { background: rgba(15, 15, 20, 0.7); border-bottom-color: rgba(255,255,255,0.08); }
+    html.dark .logo { color: #FFFFFF; }
+    html.dark .nav a { color: rgba(237,237,242,0.75); }
+    html.dark .nav a:hover { color: #FFFFFF; }
+    html.dark h1, html.dark .section-title, html.dark .card h2, html.dark .feature h3 { color: #FFFFFF; }
+    html.dark .subtitle, html.dark .section-desc, html.dark .card p, html.dark .feature p { color: rgba(237,237,242,0.78); }
+    html.dark .chip, html.dark .btn, html.dark .theme-toggle, html.dark .mini {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.10);
+      color: rgba(237,237,242,0.86);
+    }
+    html.dark .btn-primary { background: #7C5CFC; border-color: rgba(124,92,252,0.35); color: #FFFFFF; }
+    html.dark .card, html.dark .feature {
+      background: rgba(15, 15, 20, 0.55);
+      border-color: rgba(255,255,255,0.10);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    html.dark .footer { color: rgba(237,237,242,0.55); border-top-color: rgba(255,255,255,0.08); }
+  </style>
 </head>
 <body>
-
-<header class="header">
+  <header class="header">
     <div class="container header-content">
-        <a href="index.html" class="logo">LukaMarket</a>
-        <form class="search-form" onsubmit="return false;">
-            <input class="search-input" type="text" placeholder="Искать манускрипты SIM...">
-            <button class="search-button" type="submit">🔍 Искать</button>
-        </form>
-        <a href="cart.html" class="cart-link">🛡️ Сундук (<span id="cart-count">0</span>)</a>
+      <a href="index.html" class="logo">AI‑интенсив</a>
+      <nav class="nav">
+        <a href="#program">Программа</a>
+        <a href="#format">Формат</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">☀️</button>
+        <a href="checkout.html" class="btn btn-primary">Записаться</a>
+      </div>
     </div>
-</header>
+  </header>
 
-<main class="container">
-    <!-- Категории -->
-    <div class="categories">
-        <a href="#" class="category-link active">Все свитки</a>
-        <a href="#" class="category-link">⚡ SMS-активации</a>
-        <a href="#" class="category-link">🌍 eSIM</a>
-        <a href="#" class="category-link">🏰 Туристические</a>
-        <a href="#" class="category-link">👑 Для лордов</a>
-    </div>
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="badge">Курс по ИИ для реальных задач</div>
+          <h1>Постройте AI‑ассистента и запустите MVP за 4 недели</h1>
+          <p class="subtitle">
+            Космический стиль, чёткие шаги и практика: промптинг, RAG, агенты, инструменты,
+            безопасность и измерение качества.
+          </p>
+          <div style="margin-top: 18px; display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="checkout.html" class="btn btn-primary">Хочу на поток</a>
+            <a href="cart.html" class="btn">Посмотреть программу</a>
+          </div>
+          <div class="chips">
+            <span class="chip">Уровень: базовый → уверенный</span>
+            <span class="chip">Практика: 70%</span>
+            <span class="chip">Доступ: 6 месяцев</span>
+          </div>
+        </div>
 
-    <h2 class="section-title">📜 Сокровища гильдии</h2>
+        <div class="card">
+          <h2>Что вы соберёте на курсе</h2>
+          <p>Мини‑платформа ассистента: чат + знания + инструменты + контроль качества.</p>
+          <div class="list">
+            <div class="list-item"><span class="check">✓</span><span>Подключите источники данных и соберёте RAG.</span></div>
+            <div class="list-item"><span class="check">✓</span><span>Сделаете агента с инструментами (API/файлы/поиск).</span></div>
+            <div class="list-item"><span class="check">✓</span><span>Научитесь мерить качество: тест‑наборы, метрики, регрессии.</span></div>
+            <div class="list-item"><span class="check">✓</span><span>Подготовите безопасный релиз: лимиты, логирование, мониторинг.</span></div>
+          </div>
+          <div class="grid-3">
+            <div class="mini"><div class="num">4</div><div class="cap">недели</div></div>
+            <div class="mini"><div class="num">12</div><div class="cap">уроков</div></div>
+            <div class="mini"><div class="num">∞</div><div class="cap">шаблонов</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <div class="product-grid" id="product-grid">
-        <!-- Товары динамически вставляются JS -->
-    </div>
-</main>
+    <section class="section" id="format">
+      <div class="section-title">Формат обучения</div>
+      <div class="section-desc">
+        Видеоуроки + практические задания + разборы. Можно учиться в своём темпе, но поток помогает не “слиться”.
+      </div>
+      <div class="feature-grid">
+        <div class="feature">
+          <h3>Меньше теории — больше практики</h3>
+          <p>Каждую тему закрепляем мини‑проектом и шаблонами, которые можно забрать в работу.</p>
+        </div>
+        <div class="feature">
+          <h3>От промптов до продакшна</h3>
+          <p>Промптинг, RAG, агенты, инструменты, оценка качества и релиз.</p>
+        </div>
+        <div class="feature">
+          <h3>Подходит для разработки и бизнеса</h3>
+          <p>Кейсы: саппорт, продажи, аналитика, контент, автоматизация процессов.</p>
+        </div>
+      </div>
+    </section>
 
-<footer class="footer">
+    <section class="section" id="program">
+      <div class="section-title">Программа курса</div>
+      <div class="section-desc">
+        Подробная программа вынесена на отдельную страницу — удобно сохранять и делиться.
+      </div>
+      <div style="margin-top: 16px;">
+        <a href="cart.html" class="btn">Открыть программу</a>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-title">Частые вопросы</div>
+      <div class="feature-grid" style="grid-template-columns: repeat(2, 1fr);">
+        <div class="feature">
+          <h3>Нужен ли опыт в ML?</h3>
+          <p>Нет. Фокус на прикладной стороне: LLM‑интеграции, качество, безопасность, UX и релиз.</p>
+        </div>
+        <div class="feature">
+          <h3>Какие технологии будут?</h3>
+          <p>Практика на веб‑стеке и API‑интеграциях. Концепции применимы к любому языку.</p>
+        </div>
+        <div class="feature">
+          <h3>Будет ли сертификат?</h3>
+          <p>Можно добавить позже. Сейчас важнее портфолио‑проект и проверяемый результат.</p>
+        </div>
+        <div class="feature">
+          <h3>Как записаться?</h3>
+          <p>Нажмите “Записаться”, заполните заявку — пришлём детали потока и способы оплаты.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
     <div class="container">
-        <p>© год 1423 от основания Гильдии LukaMarket</p>
-        <p style="margin-top: 10px;">Доставляем воронами или магической почтой</p>
+      <p>© <span id="year"></span> AI‑интенсив</p>
+      <p style="margin-top: 10px; opacity: 0.8;">Промптинг · RAG · Агенты · Качество · Релиз</p>
     </div>
-</footer>
+  </footer>
 
-<script>
-    const products = [
-    {
-        id: 1,
-        title: "Свиток Luka SIM (Русь)",
-        price: 300,
-        image: "https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=400&auto=format",
-        description: "Безлимитные гонцы и 30 ГБ магической сети"
-    },
-    {
-        id: 2,
-        title: "Набор SMS-заклинаний (10 шт)",
-        price: 450,
-        image: "https://i.pinimg.com/1200x/3f/ba/57/3fba57261c7e4302cd8db10f96b0b4d6.jpg",
-        description: "Для регистрации в тавернах и турнирах"
-    },
-    {
-        id: 3,
-        title: "eSIM Luka Global (артефакт)",
-        price: 1200,
-        image: "https://i.pinimg.com/736x/37/f7/22/37f722e28036d309bf4a71a3becce03e.jpg",
-        description: "Работает в 50+ королевствах"
-    },
-    {
-        id: 4,
-        title: "Дорожная SIM «Luka Travel»",
-        price: 600,
-        image: "https://i.pinimg.com/736x/f8/cd/2e/f8cd2ea7dba1808b8ff554211a292d88.jpg",
-        description: "10 ГБ интернета в землях Европии"
-    },
-    {
-        id: 5,
-        title: "Виртуальный номер (Русь)",
-        price: 150,
-        image: "https://i.pinimg.com/736x/d9/1a/00/d91a0012261ffb7048484b2ef8a2033e.jpg",
-        description: "Для приёма вестников, аренда на луну"
-    },
-    {
-        id: 6,
-        title: "Лордский тариф Luka Business",
-        price: 2500,
-        image: "https://i.pinimg.com/1200x/02/9d/b6/029db6b7d9400a2ac2d173ab3be82464.jpg",
-        description: "До 100 номеров, единая казна"
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem("theme");
+    if (saved === "dark") root.classList.add("dark"); // default is light
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function updateToggle() {
+      const isDark = root.classList.contains("dark");
+      document.getElementById("theme-toggle").textContent = isDark ? "🌙" : "☀️";
     }
-];
-    // Обновление счётчика корзины
-    function updateCartCount() {
-        const cart = JSON.parse(localStorage.getItem('cart')) || [];
-        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-        document.getElementById('cart-count').textContent = totalItems;
-    }
+    updateToggle();
 
-    // Добавление в корзину
-    function addToCart(productId) {
-        const product = products.find(p => p.id === productId);
-        if (!product) return;
-
-        let cart = JSON.parse(localStorage.getItem('cart')) || [];
-        const existingItem = cart.find(item => item.id === productId);
-
-        if (existingItem) {
-            existingItem.quantity += 1;
-        } else {
-            cart.push({
-                id: product.id,
-                title: product.title,
-                price: product.price,
-                image: product.image,
-                quantity: 1
-            });
-        }
-
-        localStorage.setItem('cart', JSON.stringify(cart));
-        updateCartCount();
-        alert(`✅ "${product.title}" добавлен в сундук!`);
-    }
-
-    // Отрисовка карточек
-    function renderProducts() {
-        const grid = document.getElementById('product-grid');
-        grid.innerHTML = products.map(product => `
-            <div class="product-card">
-                <img class="product-image" src="${product.image}" alt="${product.title}">
-                <div class="product-info">
-                    <div class="product-price">${product.price} 🪙</div>
-                    <div class="product-title">${product.title}</div>
-                    <div class="product-meta">${product.description}</div>
-                    <button class="buy-button" data-id="${product.id}">⚔️ В сундук</button>
-                </div>
-            </div>
-        `).join('');
-
-        document.querySelectorAll('.buy-button').forEach(button => {
-            button.addEventListener('click', (e) => {
-                const id = parseInt(e.target.dataset.id);
-                addToCart(id);
-            });
-        });
-    }
-
-    renderProducts();
-    updateCartCount();
-</script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      root.classList.toggle("dark");
+      localStorage.setItem("theme", root.classList.contains("dark") ? "dark" : "light");
+      updateToggle();
+    });
+  </script>
 </body>
 </html>
+
+<

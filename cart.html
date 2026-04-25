@@ -1,217 +1,279 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Сундук — LukaMarket</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            background-color: #2E1E16;
-            background-image: linear-gradient(135deg, #3B2A1E 0%, #1F140E 100%);
-            font-family: "Andale Mono", monospace;
-            color: #E6D5B8;
-            padding-bottom: 40px;
-            min-height: 100vh;
-        }
-        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Программа курса — AI‑интенсив</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    /* Default: LIGHT (black text) */
+    body {
+      background-color: #F5F5F5;
+      background-image:
+        radial-gradient(900px 520px at 50% -160px, rgba(124, 92, 252, 0.22), transparent 60%),
+        radial-gradient(700px 420px at 10% 10%, rgba(59, 130, 246, 0.14), transparent 55%),
+        radial-gradient(700px 420px at 90% 25%, rgba(236, 72, 153, 0.10), transparent 55%);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      color: #111827;
+      padding-bottom: 40px;
+      min-height: 100vh;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
 
-        .header {
-            background: linear-gradient(180deg, #4A3525 0%, #2E1E16 100%);
-            border-bottom: 4px double #C9A96E;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.6);
-            padding: 15px 0;
-            margin-bottom: 30px;
-        }
-        .header-content {
-            display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
-        }
-        .logo {
-            font-size: 28px; font-weight: bold; color: #C9A96E; text-decoration: none;
-            text-shadow: 2px 2px 0 #2E1E16; letter-spacing: 3px;
-        }
-        .nav-links { margin-left: auto; display: flex; gap: 25px; }
-        .nav-link {
-            color: #C9A96E; text-decoration: none; font-weight: bold; text-transform: uppercase;
-            letter-spacing: 1px; transition: color 0.2s;
-        }
-        .nav-link:hover { color: #E6D5B8; }
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.75);
+      border-bottom: 1px solid rgba(17,24,39,0.08);
+      backdrop-filter: blur(10px);
+      padding: 12px 0;
+      margin-bottom: 26px;
+    }
+    .header-content { display: flex; align-items: center; gap: 14px; }
+    .logo {
+      font-size: 16px; font-weight: 900; color: #111827; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+    }
+    .logo::before {
+      content: "AI";
+      font-size: 12px; font-weight: 900; letter-spacing: 1px;
+      color: #7C5CFC; background: rgba(124,92,252,0.15);
+      border: 1px solid rgba(124,92,252,0.3);
+      padding: 4px 8px; border-radius: 999px;
+    }
+    .spacer { flex: 1; }
 
-        h2 {
-            font-size: 30px; margin-bottom: 25px; text-transform: uppercase;
-            letter-spacing: 3px; border-left: 6px solid #C9A96E; padding-left: 20px;
-            color: #E6D5B8;
-        }
+    .theme-toggle {
+      border: 1px solid rgba(17,24,39,0.10);
+      background: rgba(255,255,255,0.85);
+      color: #111827;
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 14px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .theme-toggle:hover { background: rgba(255,255,255,0.92); transform: translateY(-1px); }
 
-        .cart-items {
-            background: linear-gradient(145deg, #3E2F23, #2E1E16);
-            border: 3px solid #5C4033;
-            border-radius: 12px;
-            padding: 20px;
-            box-shadow: 6px 6px 0 rgba(0,0,0,0.5);
-            margin-bottom: 30px;
-        }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 14px;
+      white-space: nowrap;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s;
+      border: 1px solid rgba(17,24,39,0.10);
+      background: rgba(255,255,255,0.85);
+      color: #111827;
+    }
+    .btn:hover { background: rgba(255,255,255,0.92); transform: translateY(-1px); }
+    .btn-primary { background: #7C5CFC; border-color: rgba(124,92,252,0.35); }
+    .btn-primary:hover { background: rgba(124,92,252,0.9); }
 
-        .cart-item {
-            display: flex; align-items: center; gap: 20px;
-            padding: 20px 0; border-bottom: 1px solid #5C4033;
-        }
-        .cart-item:last-child { border-bottom: none; }
+    h1 { font-size: 34px; letter-spacing: -0.4px; color: #111827; }
+    .lead { margin-top: 10px; color: rgba(17,24,39,0.75); line-height: 1.6; }
 
-        .item-image {
-            width: 90px; height: 90px; object-fit: cover;
-            border-radius: 8px; background: #2E1E16;
-            border: 2px solid #5C4033; filter: sepia(30%);
-        }
-        .item-info { flex: 1; }
-        .item-title { font-size: 18px; font-weight: bold; margin-bottom: 5px; color: #E6D5B8; }
-        .item-price { color: #C9A96E; font-weight: bold; font-size: 20px; }
+    .card {
+      margin-top: 18px;
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(17,24,39,0.10);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(17,24,39,0.08);
+    }
 
-        .item-controls { display: flex; align-items: center; gap: 15px; }
-        .quantity-control { display: flex; align-items: center; gap: 8px; }
-        .qty-btn {
-            background: #2E1E16; border: 2px solid #5C4033; color: #C9A96E;
-            width: 32px; height: 32px; border-radius: 4px; font-size: 18px;
-            cursor: pointer; font-weight: bold;
-        }
-        .qty-btn:hover { background: #3E2F23; }
-        .qty-input {
-            width: 50px; text-align: center; border: 2px solid #5C4033;
-            border-radius: 4px; padding: 5px; background: #2E1E16; color: #E6D5B8;
-            font-family: "Andale Mono", monospace;
-        }
-        .remove-btn {
-            background: none; border: none; color: #C25A3A; font-size: 24px; cursor: pointer;
-        }
+    .card-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid rgba(17,24,39,0.10);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .week { font-size: 12px; font-weight: 900; color: rgba(17,24,39,0.55); text-transform: uppercase; letter-spacing: 0.6px; }
+    .title { font-size: 18px; font-weight: 900; color: #111827; }
+    .card-body { padding: 16px 18px; }
+    ul { list-style: none; display: grid; gap: 10px; }
+    li { display: flex; gap: 10px; color: rgba(17,24,39,0.80); line-height: 1.45; }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: #7C5CFC; margin-top: 7px; flex: 0 0 auto; }
 
-        .cart-summary {
-            background: linear-gradient(145deg, #3E2F23, #2E1E16);
-            border: 3px solid #5C4033; border-radius: 12px; padding: 20px;
-            box-shadow: 6px 6px 0 rgba(0,0,0,0.5); text-align: right;
-        }
-        .total-price { font-size: 28px; font-weight: bold; margin-bottom: 20px; color: #E6D5B8; }
-        .checkout-btn {
-            background: linear-gradient(180deg, #C9A96E 0%, #A6854B 100%);
-            color: #1F140E; border: 2px solid #7A6239; padding: 14px 30px;
-            border-radius: 6px; font-weight: bold; font-size: 18px; text-transform: uppercase;
-            letter-spacing: 2px; font-family: "Andale Mono", monospace;
-            text-decoration: none; display: inline-block; transition: all 0.2s;
-            box-shadow: 0 4px 0 #5C4033;
-        }
-        .checkout-btn:hover { background: linear-gradient(180deg, #E0C28A 0%, #C9A96E 100%); }
-        .empty-cart { text-align: center; padding: 40px; color: #9A8978; }
+    .grid { margin-top: 18px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .panel {
+      background: rgba(255,255,255,0.80);
+      border: 1px solid rgba(17,24,39,0.10);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+    .panel h2 { font-size: 16px; font-weight: 900; color: #111827; }
+    .panel p, .panel li { color: rgba(17,24,39,0.75); }
 
-        .footer {
-            margin-top: 50px; text-align: center; color: #7A6B5A; font-size: 14px;
-            border-top: 2px solid #5C4033; padding-top: 25px;
-        }
-    </style>
+    .footer {
+      margin-top: 46px;
+      text-align: center;
+      color: rgba(17,24,39,0.55);
+      font-size: 14px;
+      border-top: 1px solid rgba(17,24,39,0.10);
+      padding-top: 25px;
+    }
+
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    /* Dark theme */
+    html.dark body {
+      background-color: #0B0B10;
+      background-image: radial-gradient(900px 520px at 50% -160px, rgba(124, 92, 252, 0.35), transparent 60%);
+      color: #EDEDF2;
+    }
+    html.dark .header { background: rgba(15, 15, 20, 0.7); border-bottom-color: rgba(255,255,255,0.08); }
+    html.dark .logo, html.dark h1, html.dark .title, html.dark .panel h2 { color: #FFFFFF; }
+    html.dark .week { color: rgba(237,237,242,0.65); }
+    html.dark .btn, html.dark .theme-toggle {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.10);
+      color: #EDEDF2;
+    }
+    html.dark .btn:hover, html.dark .theme-toggle:hover { background: rgba(255,255,255,0.09); }
+    html.dark .btn-primary { background: #7C5CFC; color: #FFFFFF; border-color: rgba(124,92,252,0.35); }
+    html.dark .lead, html.dark li, html.dark .panel p, html.dark .panel li { color: rgba(237,237,242,0.78); }
+    html.dark .card, html.dark .panel {
+      background: rgba(15, 15, 20, 0.55);
+      border-color: rgba(255,255,255,0.10);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    html.dark .card-head { border-bottom-color: rgba(255,255,255,0.08); }
+    html.dark .footer { color: rgba(237,237,242,0.55); border-top-color: rgba(255,255,255,0.08); }
+  </style>
 </head>
 <body>
-
-<header class="header">
+  <header class="header">
     <div class="container header-content">
-        <a href="index.html" class="logo">⚔️ LukaMarket</a>
-        <div class="nav-links">
-            <a href="index.html" class="nav-link">Рынок</a>
-            <a href="cart.html" class="nav-link">Сундук</a>
-        </div>
+      <a href="index.html" class="logo">AI‑интенсив</a>
+      <a href="index.html" class="btn" style="text-decoration:none;">← На лендинг</a>
+      <div class="spacer"></div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">☀️</button>
+      <a href="checkout.html" class="btn btn-primary">Записаться</a>
     </div>
-</header>
+  </header>
 
-<main class="container">
-    <h2>🛡️ Ваш сундук</h2>
-    <div id="cart-container"></div>
-</main>
+  <main class="container">
+    <h1>Программа курса</h1>
+    <p class="lead">
+      4 недели, 12 уроков, практические задания и шаблоны. Цель — собрать ассистента и довести до внятного MVP.
+    </p>
 
-<footer class="footer">
+    <section class="card">
+      <div class="card-head">
+        <div class="week">Неделя 1</div>
+        <div class="title">Промптинг и UX ассистента</div>
+      </div>
+      <div class="card-body">
+        <ul>
+          <li><span class="dot"></span><span>Структура промпта: роль, цель, ограничения, формат ответа.</span></li>
+          <li><span class="dot"></span><span>Системные сообщения и защита от “галлюцинаций”.</span></li>
+          <li><span class="dot"></span><span>Дизайн диалога: уточняющие вопросы, тон, ошибки, ожидания.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="week">Неделя 2</div>
+        <div class="title">RAG: знания и источники</div>
+      </div>
+      <div class="card-body">
+        <ul>
+          <li><span class="dot"></span><span>Документы → чанки → эмбеддинги → поиск.</span></li>
+          <li><span class="dot"></span><span>Промпт‑сборка и цитирование источников.</span></li>
+          <li><span class="dot"></span><span>Тест‑наборы для RAG и типовые провалы.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="week">Неделя 3</div>
+        <div class="title">Агенты и инструменты</div>
+      </div>
+      <div class="card-body">
+        <ul>
+          <li><span class="dot"></span><span>Инструменты: API, функции, файлы, поиск, базы данных.</span></li>
+          <li><span class="dot"></span><span>Ограничения, лимиты, политика данных, аудирование действий.</span></li>
+          <li><span class="dot"></span><span>Планирование vs “реактивность”: когда агент не нужен.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="week">Неделя 4</div>
+        <div class="title">Качество, безопасность, релиз</div>
+      </div>
+      <div class="card-body">
+        <ul>
+          <li><span class="dot"></span><span>Метрики: точность, полезность, токсичность, стоимость.</span></li>
+          <li><span class="dot"></span><span>Регрессии, версии промптов, эксперименты.</span></li>
+          <li><span class="dot"></span><span>Прод‑готовность: логирование, мониторинг, fallbacks.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="grid">
+      <div class="panel">
+        <h2>Формат</h2>
+        <ul style="margin-top: 10px;">
+          <li><span class="dot"></span><span>Видеоуроки + практические задания.</span></li>
+          <li><span class="dot"></span><span>Шаблоны промптов и чек‑листы для релиза.</span></li>
+          <li><span class="dot"></span><span>Итоговый мини‑проект: ассистент под вашу задачу.</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>Результат</h2>
+        <ul style="margin-top: 10px;">
+          <li><span class="dot"></span><span>Понимание “как делать” и “как проверять”.</span></li>
+          <li><span class="dot"></span><span>База для внедрения ИИ‑фич в продукт/команду.</span></li>
+          <li><span class="dot"></span><span>Материалы и примеры для повторного использования.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top: 18px; display:flex; gap:10px; flex-wrap:wrap;">
+      <a href="checkout.html" class="btn btn-primary">Записаться на поток</a>
+      <a href="index.html" class="btn">Вернуться на лендинг</a>
+    </div>
+  </main>
+
+  <footer class="footer">
     <div class="container">
-        <p>© год 1423 от основания Гильдии LukaMarket</p>
+      <p>© <span id="year"></span> AI‑интенсив</p>
     </div>
-</footer>
+  </footer>
 
-<script>
-    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem("theme");
+    if (saved === "dark") root.classList.add("dark"); // default is light
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-    function saveCart() {
-        localStorage.setItem('cart', JSON.stringify(cart));
-        renderCart();
+    function updateToggle() {
+      const isDark = root.classList.contains("dark");
+      document.getElementById("theme-toggle").textContent = isDark ? "🌙" : "☀️";
     }
+    updateToggle();
 
-    function renderCart() {
-        const container = document.getElementById('cart-container');
-        if (cart.length === 0) {
-            container.innerHTML = '<div class="empty-cart">📭 Сундук пуст. <a href="index.html">Вернуться на рынок</a></div>';
-            return;
-        }
-
-        let itemsHtml = '<div class="cart-items">';
-        let total = 0;
-
-        cart.forEach((item, index) => {
-            const itemTotal = item.price * item.quantity;
-            total += itemTotal;
-
-            itemsHtml += `
-                <div class="cart-item" data-index="${index}">
-                    <img class="item-image" src="${item.image}" alt="${item.title}">
-                    <div class="item-info">
-                        <div class="item-title">${item.title}</div>
-                        <div class="item-price">${item.price} 🪙</div>
-                    </div>
-                    <div class="item-controls">
-                        <div class="quantity-control">
-                            <button class="qty-btn" data-action="decr" data-index="${index}">−</button>
-                            <input class="qty-input" type="number" min="1" value="${item.quantity}" data-index="${index}">
-                            <button class="qty-btn" data-action="incr" data-index="${index}">+</button>
-                        </div>
-                        <button class="remove-btn" data-index="${index}">🗑️</button>
-                    </div>
-                </div>
-            `;
-        });
-
-        itemsHtml += '</div>';
-        itemsHtml += `
-            <div class="cart-summary">
-                <div class="total-price">Итого: ${total} 🪙</div>
-                <a href="checkout.html" class="checkout-btn">⚜️ Оформить грамоту</a>
-            </div>
-        `;
-
-        container.innerHTML = itemsHtml;
-
-        // Обработчики
-        document.querySelectorAll('.qty-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                const index = e.target.dataset.index;
-                const action = e.target.dataset.action;
-                if (action === 'incr') cart[index].quantity += 1;
-                else if (action === 'decr' && cart[index].quantity > 1) cart[index].quantity -= 1;
-                saveCart();
-            });
-        });
-
-        document.querySelectorAll('.qty-input').forEach(input => {
-            input.addEventListener('change', (e) => {
-                const index = e.target.dataset.index;
-                let newQty = parseInt(e.target.value);
-                if (newQty > 0) cart[index].quantity = newQty;
-                else e.target.value = cart[index].quantity;
-                saveCart();
-            });
-        });
-
-        document.querySelectorAll('.remove-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                const index = e.target.dataset.index;
-                cart.splice(index, 1);
-                saveCart();
-            });
-        });
-    }
-
-    renderCart();
-</script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      root.classList.toggle("dark");
+      localStorage.setItem("theme", root.classList.contains("dark") ? "dark" : "light");
+      updateToggle();
+    });
+  </script>
 </body>
 </html>
+
